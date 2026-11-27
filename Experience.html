@@ -118,13 +118,6 @@
 
     <div class="row">
         <div class="col-md-12 text-justify">
-            <div class="exp-overview">
-                <nav class="exp-jump" aria-label="Experience sections">
-                    <a href="#exp-research"><i class="fa fa-flask" aria-hidden="true"></i>Research</a>
-                    <a href="#exp-teaching"><i class="fa fa-graduation-cap" aria-hidden="true"></i>Teaching</a>
-                    <a href="#exp-industry"><i class="fa fa-briefcase" aria-hidden="true"></i>Industry</a>
-                </nav>
-            </div>
             <h4 id="exp-research" class="exp-section"><img alt='' src='img/lister.png' width='15'/> Research Experience</h4>
             <br>
         <ul class="exp-list exp-timeline">
@@ -185,8 +178,6 @@
                     </div>
                     <p class="exp-org">Department of Computer Science, Iowa State University</p>
                     <div class="exp-badges">
-                        <span class="exp-badge">5 courses</span>
-                        <span class="exp-badge">7 semesters</span>
                         <span class="exp-badge">Foundational AI course resources</span>
                     </div>
                     <div class="exp-block">
@@ -398,16 +389,6 @@
 <script>
 (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Section jump pills: highlight the section in view
-    var links = document.querySelectorAll('.exp-jump a');
-    var heads = document.querySelectorAll('.exp-section');
-    function spy() {
-        var cur = heads[0].id;
-        heads.forEach(function (h) { if (h.getBoundingClientRect().top < 200) cur = h.id; });
-        links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur); });
-    }
-    window.addEventListener('scroll', spy, { passive: true });
-    spy();
     if (!('IntersectionObserver' in window) || reduce) return;
     document.documentElement.classList.add('exp-anim');
     var io = new IntersectionObserver(function (entries) {
